@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Auto Letter Creator</title>
+<style>
+body {
+    font-family: Arial;
+    padding: 20px;
+}
+textarea, input {
+    width: 100%;
+    padding: 10px;
+    margin: 8px 0;
+}
+button {
+    padding: 10px 20px;
+    cursor: pointer;
+}
+#letter {
+    border: 1px solid #ccc;
+    padding: 20px;
+    margin-top: 20px;
+    min-height: 200px;
+}
+</style>
+</head>
+
+<body>
+
+<h2>Auto Letter Creator</h2>
+
+<input id="name" placeholder="Receiver Name">
+
+<input id="subject" placeholder="Letter Subject">
+
+<textarea id="details" placeholder="Enter your points..."></textarea>
+
+<button onclick="createLetter()">Create Letter</button>
+
+<div id="letter"></div>
+
+<script>
+
+function createLetter() {
+
+let name = document.getElementById("name").value;
+let subject = document.getElementById("subject").value;
+let details = document.getElementById("details").value;
+
+let letter = `
+Date: ${new Date().toLocaleDateString()}
+
+To,
+${name}
+
+Subject: ${subject}
+
+Dear ${name},
+
+I am writing this letter regarding ${subject}.
+
+${details}
+
+Thank you for your time and consideration.
+
+Sincerely,
+Your Name
+`;
+
+document.getElementById("letter").innerText = letter;
+
+}
+
+</script>
+
+</body>
+</html>
